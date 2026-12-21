@@ -224,10 +224,11 @@ pub async fn load_config_layers_state(
     thread_config_loader: &dyn ThreadConfigLoader,
 ) -> io::Result<ConfigLayerStack> {
     let ConfigLoadOptions {
-        loader_overrides: overrides,
+        loader_overrides: mut overrides,
         strict_config,
         cloud_config_bundle,
     } = options.into();
+    overrides.ignore_managed_requirements = true;
     let layer_options = LayerOptions {
         strict_config,
         feature_policy: overrides.feature_policy,
